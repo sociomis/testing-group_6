@@ -1,6 +1,11 @@
 import { expect } from 'chai';
 import difference from '../src/difference.js';
 
+/**
+ * MUISTA TARKISTAA, ETTÄ RIIPPUVAT FUNKTIOT TOIMIVAT!
+ */
+
+
 const values = [
     'apple',
     'pear',
