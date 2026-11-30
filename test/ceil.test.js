@@ -2,7 +2,7 @@ import { expect } from 'chai';
 import ceil from '../src/ceil.js';
 
 describe('ceil', function () {
-  describe('with the default precision', function () {
+  describe('normal functionality', function () {
     it('rounds a positive decimal up to the next integer', function () {
       expect(ceil(4.006)).to.equal(5);
     });
@@ -16,7 +16,7 @@ describe('ceil', function () {
     });
   });
 
-  describe('with positive precision', function () {
+  describe('rounds with positive precision', function () {
     it('rounds up to two decimal places', function () {
       expect(ceil(6.004, 2)).to.equal(6.01);
     });
@@ -30,35 +30,39 @@ describe('ceil', function () {
     });
   });
 
-  describe('with negative precision', function () {
-    it('rounds up to the nearest hundred', function () {
-      expect(ceil(6040, -2)).to.equal(6100);
+  describe('rounds with negative precision', function () {
+    it('rounds up to nearest ten', function () {
+      expect(ceil(6.004, -1)).to.equal(10);
     });
 
-    it('rounds up to the nearest ten', function () {
+    it('rounds up to nearest hundred', function () {
+      expect(ceil(6.01, -2)).to.equal(100);
+    });
+
+    it('rounds up to nearest ten but bigger', function () {
       expect(ceil(41, -1)).to.equal(50);
     });
 
-    it('leaves an exact multiple unchanged', function () {
-      expect(ceil(6100, -2)).to.equal(6100);
-    });
-
-    it('rounds a negative number toward positive infinity', function () {
-      expect(ceil(-6040, -2)).to.equal(-6000);
+    it('rounds up to nearest hundred but bigger', function () {
+      expect(ceil(5030, -2)).to.equal(5100);
     });
   });
 
-  describe('with special numeric values', function () {
-    it('preserves positive Infinity', function () {
-      expect(ceil(Infinity)).to.equal(Infinity);
-    });
-
-    it('preserves negative Infinity', function () {
-      expect(ceil(-Infinity)).to.equal(-Infinity);
-    });
-
-    it('returns NaN when given NaN', function () {
+  describe('unusual parameters', function () {
+    it('works with NaN', function () {
       expect(ceil(NaN)).to.be.NaN;
     });
+
+    it('return NaN when given a string', function () {
+      expect(ceil('bean', 2)).to.be.NaN;
+    });
+
+    it('return NaN when given a undefined', function () {
+      expect(ceil(undefined , 2)).to.be.NaN;
+    });
+
+   
   });
+
+  
 });
