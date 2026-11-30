@@ -11,4 +11,10 @@ describe('clamps `number` within the inclusive `lower` and `upper` bounds', func
     it('returns the desired value when it is within the range', function() {
         expect(clamp(5, -5, 10)).to.equal(5);
     });
+    it('throws exception when minimum value is bigger than maximum value', function () {
+        expect(() => clamp(5, 10, -10)).to.throw();
+    })
+    it('returns NaN when any given parameter is not a number', function () {
+        expect(clamp(5, 10, -10)).to.be.NaN;
+    })
 });
