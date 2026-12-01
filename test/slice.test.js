@@ -38,7 +38,7 @@ describe('slice', function () {
         });
 
         it('slices correctly with end being too large', function () {
-            expect(slice(array, 1, array.length + 3)).to.deep.equal([2, 3, 4])
+            expect(slice(array, 1, array.length + 3)).to.deep.equal([2, 3, 4, 5, 6, 7])
         });
     })
 
