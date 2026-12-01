@@ -34,7 +34,7 @@ describe('slice', function () {
         });
 
         it('slices correctly with one too large negative parameter', function () {
-            expect(slice(array, -array.length - 1)).to.deep.equal([5, 6, 7])
+            expect(slice(array, -array.length - 1)).to.deep.equal(array)
         });
 
         it('slices correctly with end being too large', function () {
