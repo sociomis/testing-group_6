@@ -12,7 +12,7 @@ const users2 = [
    { 'user': 'fred',   'vip': false }
 ]
 
-describe('filter', function() {
+describe('[Test plan function] filter', function() {
     it('returns empty array when called with an empty array and a predicate', function() {
         expect(filter([], ({ active }) => active)).to.deep.equal([]);
     });
