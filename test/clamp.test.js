@@ -15,6 +15,6 @@ describe('clamps `number` within the inclusive `lower` and `upper` bounds', func
         expect(() => clamp(5, 10, -10)).to.throw();
     })
     it('returns NaN when any given parameter is not a number', function () {
-        expect(clamp(5, 10, -10)).to.be.NaN;
+        expect(clamp('abc', 10, -10)).to.be.NaN;
     })
 });
