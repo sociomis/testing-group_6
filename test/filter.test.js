@@ -11,7 +11,7 @@ const users2 = [
    { 'user': 'fred',   'vip': false }
 ]
 
-describe('filter', function() {
+describe('[Test plan function] filter', function() {
     it('does not crash when array is empty and returns nothing', function() {
         expect(filter([], ({ active }) => active)).to.deep.equal([]);
     });

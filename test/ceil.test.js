@@ -1,7 +1,7 @@
 import { expect } from 'chai';
 import ceil from '../src/ceil.js';
 
-describe('ceil', function () {
+describe('[Test plan function] ceil', function () {
   describe('normal functionality', function () {
     it('rounds a positive decimal up to the next integer', function () {
       expect(ceil(4.006)).to.equal(5);
